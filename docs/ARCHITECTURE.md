@@ -4,6 +4,20 @@
 > [!IMPORTANT]
 > This is the **Phase 0.3 conceptual design**. Link behavior, IP assignments and service operation are not yet validated on the proposed custom network.
 
+## 📝 Plain summary
+
+The lab uses three small networks. The hAP Lite joins the home Wi-Fi as a client and builds its own wired network for the laptop and the Zabbix server. The Zabbix server also has a second, private link inside the laptop to a virtual MikroTik router (CHR), which has its own test network behind it. Zabbix checks every device on these networks and raises an alert when one stops answering.
+
+## 🤔 Why this design
+
+| Choice | Reason | Trade-off |
+|:---|:---|:---|
+| hAP Lite `wlan1` as WAN (station mode) | The home router is reached by Wi-Fi only, so no cable to it is needed | A Wi-Fi WAN is slower and less stable than a cable; the hAP Lite radio is 2.4 GHz only |
+| Separate LAN `10.77.10.0/24` behind the hAP Lite | Lab changes and simulated outages stay off the home network | Home devices cannot reach lab hosts; the lab does not need that |
+| Ubuntu **Bridged** adapter on the laptop Ethernet | The VM appears as its own device on the lab LAN and reaches the hAP Lite directly | Works only while the laptop Ethernet link is up |
+| Ubuntu **Host-only** adapter for CHR management | A private laptop-only network that exists even without a cable; the other home labs manage CHR the same way | No Internet on this segment; it carries management traffic only |
+| Zabbix on two directly connected segments | Zabbix reaches the hAP Lite and CHR1 without any routing | Hosts behind CHR (`10.77.20.0/24`) need a route on Ubuntu via `192.168.56.30` and a return path |
+
 ## 🧱 Core components
 
 | 🏠 Physical / host | 🖥️ Virtual / monitoring |
