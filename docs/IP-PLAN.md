@@ -4,6 +4,16 @@
 > [!NOTE]
 > Addresses below are **planned**, not applied. Do not treat these as current device configuration.
 
+## 🤔 Why these addresses
+
+| Rule | Reason |
+|:---|:---|
+| Lab networks use `10.77.x.0/24` | `10.0.0.0/8` is a private range (RFC 1918). Home routers usually hand out `192.168.0.x` or `192.168.1.x`, and the MikroTik default LAN is `192.168.88.0/24`, so `10.77` is unlikely to clash with the upstream Wi-Fi. If the lab LAN matched the upstream network, the hAP Lite would see the same network on two sides and could not route between them. |
+| Third octet shows the role | `10` = physical LAN, `20` = virtual lab LAN behind CHR. A glance at an address tells where the device sits. |
+| Static addresses stay below `.100` | Gateway `.1`, Windows `.10`, Zabbix `.20`. The DHCP pool starts at `.100`, so the router never hands a static address to another client. |
+| Host-only uses `192.168.56.0/24` | This is the VirtualBox default Host-only network, already used by the other home labs. The laptop side normally takes `.1`. |
+| No gateway on Host-only adapters | Ubuntu keeps one default route, via `10.77.10.1`. Two default gateways on one host make the outgoing path unpredictable. |
+
 ## 🌍 WAN and physical LAN
 
 | Device / interface | Address | Assignment | Role |
