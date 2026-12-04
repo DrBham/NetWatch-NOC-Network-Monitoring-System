@@ -21,6 +21,34 @@
 
 The planned addressing details are in [IP-PLAN.md](../IP-PLAN.md), and the network diagram is in [ARCHITECTURE.md](../ARCHITECTURE.md).
 
+## 📚 Theory
+
+The mastery gate below asks for these ideas in plain words.
+
+### WAN and LAN
+
+The **WAN** is the side of the router that leads to the Internet; here it is `wlan1`, joined to the home Wi-Fi. The **LAN** is the side the router serves; here it is `bridge-lan` with the Ethernet ports. The router forwards traffic between the two and usually protects the LAN from the WAN with its firewall.
+
+### Station mode
+
+A MikroTik wireless interface in **station** mode works like a laptop Wi-Fi card: it joins another access point instead of offering its own network. It takes an address from the home router through a DHCP client.
+
+### Bridge
+
+A **bridge** joins several ports into one Layer-2 network, like a small switch inside the router. The LAN address `10.77.10.1/24` sits on the bridge, so a device on any bridged port reaches the same gateway.
+
+### Connected route and default route
+
+A **connected route** appears by itself when an address is set on an interface: the router then knows that network is directly attached. A **default route** (`0.0.0.0/0`) tells the router where to send everything else. On the hAP Lite the DHCP client on `wlan1` will add the default route towards the home router.
+
+### Source NAT (masquerade)
+
+The home router knows nothing about `10.77.10.0/24`. **Masquerade** rewrites the source address of LAN traffic leaving `wlan1` to the hAP Lite WAN address, so replies come back to the hAP Lite, which passes them to the right LAN device.
+
+### Safe Mode, backup and export
+
+**Safe Mode** in WinBox or the terminal undoes changes made in the session if the connection drops, which protects against locking yourself out. A **backup** (`.backup`) is a full binary copy for the same device and may hold passwords. An **export** (`.rsc`) is readable configuration text; it is reviewed and cleaned before anything is published.
+
 ## 🛡️ Safety and acceptance gates
 
 | Gate | Requirement |
