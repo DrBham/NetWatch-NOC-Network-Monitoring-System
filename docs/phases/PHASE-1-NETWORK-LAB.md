@@ -60,6 +60,21 @@ The home router knows nothing about `10.77.10.0/24`. **Masquerade** rewrites the
 | 🧪 Evidence | Use a small number of meaningful, sanitized results; never publish raw backups or credentials |
 | 🎓 Mastery | Explain WAN versus LAN, default and connected routes, and recovery procedure |
 
+## 🚀 Phase 1.1 check steps
+
+> [!NOTE]
+> This is the guide for the coming run. Every step only reads state; nothing on the router changes. Results will be recorded here after the run.
+
+| Step | Action | Expected result |
+|:---|:---|:---|
+| 1 | Plug the laptop Ethernet into **ether2, ether3 or ether4** of the hAP Lite. Leave `ether1` free: the default configuration treats it as the WAN port. | The LED of that port lights up |
+| 2 | In PowerShell run `Get-NetAdapter -Name Ethernet` | `Status` is `Up`, `LinkSpeed` is `100 Mbps` (the hAP Lite ports are 10/100) |
+| 3 | Run `Get-NetIPAddress -InterfaceAlias Ethernet -AddressFamily IPv4` | An address from the router's current LAN, for example `192.168.88.x` while the default configuration is in place. `169.254.x.x` means no DHCP reply. |
+| 4 | Open WinBox, tab **Neighbors** | The hAP Lite is listed; connect by MAC first, then by IP |
+| 5 | In the router terminal run `/interface print`, `/ip address print` and `/ip dhcp-server lease print` | The port in use shows flag `R` (running); the laptop appears as a lease |
+| 6 | Check the home network: the laptop Wi-Fi and other home devices still reach the Internet | No change for the home network |
+| 7 | Save a few sanitized screenshots (hide MAC addresses and serial numbers) | Evidence ready for review |
+
 ## 📍 Current next action
 
 Verify the existing cable from Windows Ethernet to a LAN port on the hAP Lite, confirm physical link and WinBox access, and report the result before continuing to subphase 1.2.
