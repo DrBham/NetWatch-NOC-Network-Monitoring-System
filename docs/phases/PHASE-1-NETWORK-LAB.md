@@ -75,6 +75,18 @@ The home router knows nothing about `10.77.10.0/24`. **Masquerade** rewrites the
 | 6 | Check the home network: the laptop Wi-Fi and other home devices still reach the Internet | No change for the home network |
 | 7 | Save a few sanitized screenshots (hide MAC addresses and serial numbers) | Evidence ready for review |
 
+## 🛠️ Phase 1.1 troubleshooting
+
+Likely problems during the check, with the first thing to look at. Not yet observed in this lab.
+
+| Symptom | Likely cause | Check |
+|:---|:---|:---|
+| Port LED stays off | Bad cable, loose plug, or the laptop Ethernet is disabled | Try another cable and port; `Get-NetAdapter` shows `Disabled` or `Disconnected` |
+| Link up but address is `169.254.x.x` | No DHCP reply: the laptop is on `ether1` or the router has no DHCP server on that port | Move to `ether2`–`ether4`; check `/ip dhcp-server print` |
+| WinBox Neighbors list is empty | Windows Firewall blocks the discovery traffic, or WinBox listens on the wrong adapter | Allow WinBox in Windows Firewall; connect by IP instead |
+| Laptop loses Internet after plugging in | Windows now prefers the Ethernet default route, but the hAP Lite has no working WAN yet | `Get-NetRoute -DestinationPrefix 0.0.0.0/0` and compare `RouteMetric`; unplug to restore |
+| Login fails | The router has a non-default password | Use the password set during Phase 0; never reset the router in this subphase |
+
 ## 📍 Current next action
 
 Verify the existing cable from Windows Ethernet to a LAN port on the hAP Lite, confirm physical link and WinBox access, and report the result before continuing to subphase 1.2.
