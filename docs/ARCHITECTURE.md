@@ -63,6 +63,32 @@ flowchart LR
 | RAM/storage pressure | Deploy gradually and measure actual usage |
 | Multi-subnet reachability | Check return route and firewall before incident tests |
 
+## 📡 How monitoring will work
+
+Planned for Phases 3 to 5; nothing below is deployed yet.
+
+```mermaid
+sequenceDiagram
+    participant Z as Zabbix server
+    participant D as Router (hAP Lite or CHR)
+    participant O as Operator
+    Z->>D: ICMP ping and SNMP GET (every polling interval)
+    D-->>Z: Reply: latency, uptime, CPU, interface counters
+    Z->>Z: Store values as items, evaluate triggers
+    Note over Z: No reply for the trigger period: problem event
+    Z->>O: Action sends a notification
+    O->>D: Investigate and recover
+    Z->>O: Recovery event when replies return
+```
+
+| Check | Protocol | Answers the question |
+|:---|:---|:---|
+| Availability | ICMP | Does the device answer at all, and how fast? |
+| Device health | SNMP | Uptime, CPU load, memory where supported |
+| Interfaces | SNMP | Is a port up, and how much traffic passes? |
+
+ICMP needs no setup on the device. SNMP must be enabled on each router with a community or user that only the Zabbix server may use; that value stays out of the repository.
+
 ## 📦 Rebuildability
 
 The final repository is planned to include tested, sanitized `.rsc` examples, GNS3 wiring guidance, installation steps, and connectivity tests. **This diagram alone is not a runnable lab.**
