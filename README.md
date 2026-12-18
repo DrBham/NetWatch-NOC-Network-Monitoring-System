@@ -69,6 +69,7 @@ This diagram is the planned logical design, not tested connectivity. Ubuntu runs
 | [IP addressing plan](docs/IP-PLAN.md) | [Phase 0 assessment](docs/phases/PHASE-0-ASSESSMENT.md) |
 | [Project scope](docs/SCOPE.md) | [Phase 1 plan](docs/phases/PHASE-1-NETWORK-LAB.md) |
 | [Architecture decisions](docs/DECISIONS.md) | [Roadmap](docs/ROADMAP.md) |
+| [Glossary](docs/GLOSSARY.md) | [Phase 1.1 check steps](docs/phases/PHASE-1-NETWORK-LAB.md#-phase-11-check-steps) |
 
 Tested RouterOS `.rsc` examples, GNS3 rebuild steps, the Zabbix setup guide, and incident test results will be added as each phase is completed.
 
