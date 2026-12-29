@@ -2,7 +2,7 @@
 ![Design](https://img.shields.io/badge/design-PROPOSED-f59e0b?style=flat-square) ![Network](https://img.shields.io/badge/topology-NOT_DEPLOYED-64748b?style=flat-square)
 
 > [!IMPORTANT]
-> This is the **Phase 0.3 conceptual design**. Link behavior, IP assignments and service operation are not yet validated on the proposed custom network.
+> This is the **planned design**. Link behavior, IP assignments and service operation are not yet validated on the proposed custom network.
 
 ## 📝 Plain summary
 
@@ -12,7 +12,7 @@ The lab uses three small networks. The hAP Lite joins the home Wi-Fi as a client
 
 | Choice | Reason | Trade-off |
 |:---|:---|:---|
-| hAP Lite `wlan1` as WAN (station mode) | The home router is reached by Wi-Fi only, so no cable to it is needed | A Wi-Fi WAN is slower and less stable than a cable; the hAP Lite radio is 2.4 GHz only |
+| hAP Lite `wlan1` as WAN (station mode) | No cable is needed between the home router and the hAP Lite, and the laptop Ethernet port is free for the lab LAN | A Wi-Fi WAN is slower and less stable than a cable; the hAP Lite radio is 2.4 GHz only |
 | Separate LAN `10.77.10.0/24` behind the hAP Lite | Lab changes and simulated outages stay off the home network | Home devices cannot reach lab hosts; the lab does not need that |
 | Ubuntu **Bridged** adapter on the laptop Ethernet | The VM appears as its own device on the lab LAN and reaches the hAP Lite directly | Works only while the laptop Ethernet link is up |
 | Ubuntu **Host-only** adapter for CHR management | A private laptop-only network that exists even without a cable; the other home labs manage CHR the same way | No Internet on this segment; it carries management traffic only |
@@ -56,16 +56,15 @@ flowchart LR
 
 | Risk / dependency | Planned validation |
 |:---|:---|
-| Wi-Fi WAN station association | Validate WPA2 and routing in Phase 1 |
-| Custom LAN vs existing default config | Backup, phased change and security testing |
-| Bridged VirtualBox to physical Ethernet | Confirm VM reaches hAP Lite and Internet in Phase 2 |
-| Host-only IPv4 mismatch | Correct and verify before using CHR management network |
+| Wi-Fi WAN station association | Validate WPA2 and routing in stage 1 |
+| Custom LAN vs existing router config | Backup, phased change and security testing |
+| Bridged VirtualBox to physical Ethernet | Confirm VM reaches hAP Lite and Internet in stage 2 |
 | RAM/storage pressure | Deploy gradually and measure actual usage |
 | Multi-subnet reachability | Check return route and firewall before incident tests |
 
 ## 📡 How monitoring will work
 
-Planned for Phases 3 to 5; nothing below is deployed yet.
+Planned for stages 3 to 5; nothing below is deployed yet.
 
 ```mermaid
 sequenceDiagram
@@ -87,7 +86,7 @@ sequenceDiagram
 | Device health | SNMP | Uptime, CPU load, memory where supported |
 | Interfaces | SNMP | Is a port up, and how much traffic passes? |
 
-ICMP needs no setup on the device. SNMP must be enabled on each router with a community or user that only the Zabbix server may use; that value stays out of the repository.
+ICMP needs no extra service on the device, but its firewall must let ping from the Zabbix server through. SNMP must be enabled on each router with a community or user that only the Zabbix server may use; that value stays out of the repository.
 
 ## 📦 Rebuildability
 

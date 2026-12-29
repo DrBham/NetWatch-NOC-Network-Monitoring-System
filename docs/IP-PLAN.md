@@ -28,18 +28,18 @@
 
 | Device / interface | Address | Default gateway |
 |:---|:---|:---|
-| Windows VirtualBox Host-only | `192.168.56.1/24` candidate | None |
+| Windows VirtualBox Host-only | `192.168.56.1/24` | None |
 | Ubuntu Zabbix Host-only | `192.168.56.20/24` | None |
 | CHR1 `ether1` management | `192.168.56.30/24` | None on management segment |
 | CHR1 `ether2` virtual LAN | `10.77.20.1/24` | Routing to be designed |
-| Optional CHR2/Linux host | TBD | Subject to Phase 4 design |
+| Optional CHR2/Linux host | TBD | Subject to stage 4 design |
 
 ## 🔎 Before applying addresses
 
 | Check | Reason |
 |:---|:---|
 | 🔍 Inspect inactive VPN/VM subnets | Avoid address conflicts |
-| 🔧 Fix Host-only adapter mismatch | Host previously displayed a `169.254.x.x` address |
+| 🔧 Confirm the Host-only adapter is `192.168.56.1` | A `169.254.x.x` address there means the adapter has no valid configuration |
 | 🔒 Separate LAN and upstream DHCP | Prevent overlap with home network |
 | 📡 Confirm static IPs unused | Pool exclusion alone does not guarantee no manually assigned duplicate |
 | 🔁 Test both directions | Routing, return path and firewall must agree |

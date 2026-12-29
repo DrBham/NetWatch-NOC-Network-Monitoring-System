@@ -4,11 +4,10 @@
 
 **Network monitoring and incident management lab with MikroTik, GNS3, Ubuntu Server, and Zabbix**
 
-![Status](https://img.shields.io/badge/Status-Phase%201.1%20In%20Progress-2563eb?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Design%20ready%2C%20build%20not%20started-2563eb?style=flat-square)
 ![Type](https://img.shields.io/badge/Type-Network%20Operations%20Lab-0f766e?style=flat-square)
-![Roadmap](https://img.shields.io/badge/Roadmap-7%20Phases%20%C2%B7%2029%20Subphases-64748b?style=flat-square)
 
-[Architecture](docs/ARCHITECTURE.md) · [IP Plan](docs/IP-PLAN.md) · [Roadmap](docs/ROADMAP.md) · [Progress](docs/PROGRESS.md)
+[Architecture](docs/ARCHITECTURE.md) · [IP Plan](docs/IP-PLAN.md) · [Glossary](docs/GLOSSARY.md)
 
 </div>
 
@@ -16,10 +15,10 @@
 
 NetWatch NOC is a home lab for practising network operations: monitoring devices, raising alerts, and handling incidents end to end. It combines a physical MikroTik hAP Lite, virtual MikroTik CHR routers in GNS3, and a Zabbix server on Ubuntu.
 
-The project is delivered in seven phases, from infrastructure assessment to a final demonstration. Each phase ends with a review, and results are published only after they have been tested.
+The lab is built in stages, from the physical router to simulated incidents. Results are published only after they have been tested.
 
 > [!IMPORTANT]
-> **Current stage: Phase 1.1 — Physical Connection.** Phase 0 (inventory, router assessment, architecture planning, and repository baseline) is complete. Custom RouterOS configuration and the Zabbix installation have not started yet.
+> **The design is ready; nothing in it has been built yet.** The network design and IP plan are written. The router configuration for this lab and the Zabbix installation have not started.
 
 ## Goals
 
@@ -34,17 +33,15 @@ The project is delivered in seven phases, from infrastructure assessment to a fi
 
 ## Progress
 
-| Phase | Scope | Status |
+| Stage | Scope | Status |
 |---|---|---|
-| **0 · Governance & assessment** | Inventory, physical router assessment, architecture plan, repository baseline | Completed |
-| **1 · Network preparation** | Physical connection, router setup, connectivity, security and backup | In progress (1.1) |
+| **0 · Design** | Network design and IP addressing plan | Completed |
+| **1 · Network preparation** | Physical connection, router setup, connectivity, security and backup | Not started |
 | **2 · Zabbix deployment** | Ubuntu VM, networking, Zabbix installation and validation | Not started |
 | **3 · Physical monitoring** | SNMP, host integration, dashboard for the hAP Lite | Not started |
 | **4 · Virtual network** | CHR topology in GNS3, multi-device monitoring | Not started |
 | **5 · Incidents** | Triggers, alerts, outage simulations, recovery | Not started |
 | **6 · Final release** | Acceptance tests, documentation review, demonstration | Not started |
-
-Details for each subphase are in the [roadmap](docs/ROADMAP.md) and [progress log](docs/PROGRESS.md).
 
 ## Planned Architecture
 
@@ -63,19 +60,17 @@ This diagram is the planned logical design, not tested connectivity. Ubuntu runs
 
 ## Documentation
 
-| Design | Tracking |
+| Document | What it covers |
 |---|---|
-| [Architecture](docs/ARCHITECTURE.md) | [Progress log](docs/PROGRESS.md) |
-| [IP addressing plan](docs/IP-PLAN.md) | [Phase 0 assessment](docs/phases/PHASE-0-ASSESSMENT.md) |
-| [Project scope](docs/SCOPE.md) | [Phase 1 plan](docs/phases/PHASE-1-NETWORK-LAB.md) |
-| [Architecture decisions](docs/DECISIONS.md) | [Roadmap](docs/ROADMAP.md) |
-| [Glossary](docs/GLOSSARY.md) | [Phase 1.1 check steps](docs/phases/PHASE-1-NETWORK-LAB.md#-phase-11-check-steps) |
+| [Architecture](docs/ARCHITECTURE.md) | Networks, components, the reason for each design choice, and the planned monitoring flow |
+| [IP addressing plan](docs/IP-PLAN.md) | Planned address of every device and why it was chosen |
+| [Glossary](docs/GLOSSARY.md) | Short definitions of the terms used here |
 
-Tested RouterOS `.rsc` examples, GNS3 rebuild steps, the Zabbix setup guide, and incident test results will be added as each phase is completed.
+Tested RouterOS `.rsc` examples, GNS3 rebuild steps, the Zabbix setup guide, and incident test results will be added as each stage is completed.
 
 ## Scope
 
-**Out of scope:** high-availability clusters, paid cloud infrastructure, production-scale BGP/OSPF, full SIEM/SOC tooling, and alternative monitoring stacks such as Prometheus/Grafana or LibreNMS. The full list is in [SCOPE.md](docs/SCOPE.md).
+**Out of scope:** high-availability clusters, paid cloud infrastructure, production-scale BGP/OSPF, full SIEM/SOC tooling, and alternative monitoring stacks such as Prometheus/Grafana or LibreNMS.
 
 **Not published:** device backups, unreviewed RouterOS exports, passwords, Wi-Fi keys, SNMP secrets, private keys, identifying device details, and VM disk images. Any `.rsc` shared here is sanitized and verified on a clean lab first.
 
