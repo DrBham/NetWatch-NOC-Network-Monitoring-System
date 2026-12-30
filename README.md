@@ -75,3 +75,7 @@ Tested RouterOS `.rsc` examples, GNS3 rebuild steps, the Zabbix setup guide, and
 **Not published:** device backups, unreviewed RouterOS exports, passwords, Wi-Fi keys, SNMP secrets, private keys, identifying device details, and VM disk images. Any `.rsc` shared here is sanitized and verified on a clean lab first.
 
 This is an educational home lab, not a production-ready system.
+
+## License
+
+Released under the [MIT License](LICENSE).
