@@ -20,6 +20,9 @@ Short definitions of the terms used across the NetWatch NOC documents.
 | **Default route** | The route `0.0.0.0/0`, used for every destination with no more specific route |
 | **Connected route** | A route the router adds by itself for a network on one of its own interfaces |
 | **NAT / masquerade** | Rewriting the source address of outgoing traffic to the router's WAN address |
+| **input / forward** | Firewall chains: traffic to the router itself / traffic passing through it |
+| **established, related, invalid** | Connection states: part of a known connection / linked to one, such as an error message / matching no known connection |
+| **dstnat** | Rewriting the destination address, as port forwarding does; `!dstnat` means "not port-forwarded" |
 | **RFC 1918** | The standard that reserves `10.0.0.0/8`, `172.16.0.0/12` and `192.168.0.0/16` for private networks |
 | **ICMP** | The protocol behind `ping`; used to check whether a device answers |
 | **SNMP** | Simple Network Management Protocol: a monitoring server asks a device for values such as CPU load, traffic and uptime |

@@ -1,8 +1,8 @@
 # 🏗️ Network Architecture
-![Design](https://img.shields.io/badge/design-PROPOSED-f59e0b?style=flat-square) ![Network](https://img.shields.io/badge/topology-NOT_DEPLOYED-64748b?style=flat-square)
+![Design](https://img.shields.io/badge/design-BUILT_IN_STAGES-2563eb?style=flat-square) ![Network](https://img.shields.io/badge/deployed-STAGE_1-0f766e?style=flat-square)
 
 > [!IMPORTANT]
-> This is the **planned design**. Link behavior, IP assignments and service operation are not yet validated on the proposed custom network.
+> The hAP Lite part is **built and tested** ([stage 1 results](STAGE-1-ROUTER.md)). Zabbix, the Host-only network and CHR are still **planned**.
 
 ## 📝 Plain summary
 
@@ -56,8 +56,8 @@ flowchart LR
 
 | Risk / dependency | Planned validation |
 |:---|:---|
-| Wi-Fi WAN station association | Validate WPA2 and routing in stage 1 |
-| Custom LAN vs existing router config | Backup, phased change and security testing |
+| Wi-Fi WAN station association | Validated in stage 1 |
+| Custom LAN vs existing router config | Backup, reset and tests done in stage 1 |
 | Bridged VirtualBox to physical Ethernet | Confirm VM reaches hAP Lite and Internet in stage 2 |
 | RAM/storage pressure | Deploy gradually and measure actual usage |
 | Multi-subnet reachability | Check return route and firewall before incident tests |

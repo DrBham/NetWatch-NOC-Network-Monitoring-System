@@ -1,8 +1,8 @@
 # 🧮 IP Addressing Plan
-![Addressing](https://img.shields.io/badge/IP_plan-PROPOSED-f59e0b?style=flat-square)
+![Addressing](https://img.shields.io/badge/IP_plan-STAGE_1_APPLIED-2563eb?style=flat-square)
 
 > [!NOTE]
-> Addresses below are **planned**, not applied. Do not treat these as current device configuration.
+> Applied on 2026-12-30: the hAP Lite addresses and its DHCP pool ([results](STAGE-1-ROUTER.md)). All other addresses are still **planned**.
 
 ## 🤔 Why these addresses
 
@@ -18,11 +18,11 @@
 
 | Device / interface | Address | Assignment | Role |
 |:---|:---|:---|:---|
-| Home Wi-Fi / hAP Lite `wlan1` | Upstream network | DHCP client | Wireless WAN |
-| hAP Lite `bridge-lan` | `10.77.10.1/24` | Static | LAN gateway |
+| Home Wi-Fi / hAP Lite `wlan1` | Upstream network | DHCP client, applied | Wireless WAN |
+| hAP Lite `bridge-lan` | `10.77.10.1/24` | Static, applied | LAN gateway |
 | Windows Ethernet | `10.77.10.10/24` | Planned static | Host administration |
 | Ubuntu Zabbix bridged | `10.77.10.20/24` | Planned static | Monitoring and Internet via gateway `.1` |
-| MikroTik DHCP pool | `10.77.10.100–200` | Dynamic | Client allocations |
+| MikroTik DHCP pool | `10.77.10.100–200` | Dynamic, applied | Client allocations |
 
 ## 🧪 Virtual management and GNS3
 
