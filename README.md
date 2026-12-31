@@ -7,7 +7,7 @@
 ![Status](https://img.shields.io/badge/Status-Stage%201%20of%206%20completed-2563eb?style=flat-square)
 ![Type](https://img.shields.io/badge/Type-Network%20Operations%20Lab-0f766e?style=flat-square)
 
-[Architecture](docs/ARCHITECTURE.md) · [IP Plan](docs/IP-PLAN.md) · [Stage 1 results](docs/STAGE-1-ROUTER.md) · [Glossary](docs/GLOSSARY.md)
+[Architecture](docs/ARCHITECTURE.md) · [IP Plan](docs/IP-PLAN.md) · [Stage 1 results](docs/STAGE-1-ROUTER.md) · [Stage 2 progress](docs/STAGE-2-ZABBIX.md) · [Glossary](docs/GLOSSARY.md)
 
 </div>
 
@@ -18,7 +18,7 @@ NetWatch NOC is a home lab for practising network operations: monitoring devices
 The lab is built in stages, from the physical router to simulated incidents. Results are published only after they have been tested.
 
 > [!IMPORTANT]
-> **The router works; monitoring does not exist yet.** The hAP Lite is configured and tested as the lab gateway. The Zabbix server and the virtual routers have not been built.
+> **The router works; monitoring does not exist yet.** The hAP Lite is tested as the lab gateway. The Ubuntu VM is installed and its setup is in progress. Zabbix and the virtual routers have not been built.
 
 ## Goals
 
@@ -37,7 +37,7 @@ The lab is built in stages, from the physical router to simulated incidents. Res
 |---|---|---|
 | **0 · Design** | Network design and IP addressing plan | Completed |
 | **1 · Network preparation** | Physical connection, router setup, connectivity, security and backup | [Completed](docs/STAGE-1-ROUTER.md) |
-| **2 · Zabbix deployment** | Ubuntu VM, networking, Zabbix installation and validation | Not started |
+| **2 · Zabbix deployment** | Ubuntu VM, networking, Zabbix installation and validation | [In progress](docs/STAGE-2-ZABBIX.md) |
 | **3 · Physical monitoring** | SNMP, host integration, dashboard for the hAP Lite | Not started |
 | **4 · Virtual network** | CHR topology in GNS3, multi-device monitoring | Not started |
 | **5 · Incidents** | Triggers, alerts, outage simulations, recovery | Not started |
@@ -47,7 +47,7 @@ The lab is built in stages, from the physical router to simulated incidents. Res
 
 ```mermaid
 flowchart TB
-    UP["Home Wi-Fi<br/>2.4 GHz / WPA2"] -. "wlan1, WAN" .-> R["hAP Lite<br/>LAN gateway: 10.77.10.1"]
+    UP["Home router"] -- "Cable, ether1 (WAN)" --> R["hAP Lite<br/>LAN gateway: 10.77.10.1"]
     R --> N["NetWatch LAN<br/>10.77.10.0/24"]
     N --> W["Windows host<br/>Ethernet: 10.77.10.10"]
     N --> Z["Ubuntu + Zabbix<br/>Bridged: 10.77.10.20"]
@@ -56,16 +56,17 @@ flowchart TB
     C --- G["GNS3 lab LAN<br/>10.77.20.0/24"]
 ```
 
-Built and tested: the Wi-Fi WAN, the hAP Lite and the NetWatch LAN. Planned: Ubuntu with Zabbix, the CHR router and the GNS3 LAN. The Windows laptop still gets its address by DHCP; the fixed `10.77.10.10` follows in stage 2. Ubuntu will run as a VM on the laptop, so it needs no cable of its own.
+Built and tested: the cable WAN, the hAP Lite and the NetWatch LAN. In progress: Ubuntu, which runs as a VM on the laptop and needs no cable of its own. Planned: Zabbix, the CHR router and the GNS3 LAN.
 
 ## Documentation
 
 | Document | What it covers |
 |---|---|
 | [Architecture](docs/ARCHITECTURE.md) | Networks, components, the reason for each design choice, and the planned monitoring flow |
-| [IP addressing plan](docs/IP-PLAN.md) | Planned address of every device and why it was chosen |
+| [IP addressing plan](docs/IP-PLAN.md) | Address of every device, whether it is applied, and why it was chosen |
 | [Stage 1: router](docs/STAGE-1-ROUTER.md) | Configuration, firewall, test results, and problems fixed on the hAP Lite |
-| [hAP Lite configuration](configs/public/hap-lite.rsc) | Sanitized RouterOS export with placeholders for the Wi-Fi name and password |
+| [Stage 2: Ubuntu VM and Zabbix](docs/STAGE-2-ZABBIX.md) | WAN change, VM settings, and test results so far |
+| [hAP Lite configuration](configs/public/hap-lite.rsc) | Sanitized RouterOS configuration with placeholders for the Wi-Fi name and password |
 | [Glossary](docs/GLOSSARY.md) | Short definitions of the terms used here |
 
 The CHR configuration, GNS3 rebuild steps, the Zabbix setup guide, and incident test results will be added as each stage is completed.

@@ -2,6 +2,9 @@
 
 **Completed on 2026-12-30** on a MikroTik hAP Lite (RB941-2nD) with RouterOS 7.25.2.
 
+> [!NOTE]
+> This page records the router as tested on 2026-12-30, with Wi-Fi as WAN. On 2026-12-31 the WAN moved to a cable on `ether1` because the Wi-Fi link kept dropping. See [the change in stage 2](STAGE-2-ZABBIX.md#wan-moved-from-wi-fi-to-cable). The configuration file already has the new settings.
+
 The router joins the home Wi-Fi as a client and gives the lab its own wired network. The laptop gets an address from the router and reaches the Internet through it. New connections from the home network into the router are blocked.
 
 ```mermaid
@@ -87,8 +90,8 @@ Not tested: a new connection from the home network to a device behind the router
 
 1. Back up the router. In **System > Reset Configuration**, tick **No Default Configuration**.
 2. Connect the laptop to `ether1`, log in by MAC address in WinBox, and set an admin password.
-3. Apply the settings from [`hap-lite.rsc`](../configs/public/hap-lite.rsc) with your own Wi-Fi name and password.
-4. Move the laptop cable to `ether2` and repeat the tests above.
+3. Apply the settings from [`hap-lite.rsc`](../configs/public/hap-lite.rsc). It uses `ether1` as WAN.
+4. Move the laptop cable to `ether2`, connect the home router to `ether1`, and repeat the tests above.
 
 The published file is an edited copy of the working router's export. The copy itself has not been imported into another router.
 

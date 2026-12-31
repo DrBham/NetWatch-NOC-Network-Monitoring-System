@@ -2,17 +2,17 @@
 ![Design](https://img.shields.io/badge/design-BUILT_IN_STAGES-2563eb?style=flat-square) ![Network](https://img.shields.io/badge/deployed-STAGE_1-0f766e?style=flat-square)
 
 > [!IMPORTANT]
-> The hAP Lite part is **built and tested** ([stage 1 results](STAGE-1-ROUTER.md)). Zabbix, the Host-only network and CHR are still **planned**.
+> The hAP Lite is **built and tested** ([stage 1](STAGE-1-ROUTER.md)). The Ubuntu VM is **installed, setup in progress** ([stage 2](STAGE-2-ZABBIX.md)). Zabbix and CHR are still **planned**.
 
 ## 📝 Plain summary
 
-The lab uses three small networks. The hAP Lite joins the home Wi-Fi as a client and builds its own wired network for the laptop and the Zabbix server. The Zabbix server also has a second, private link inside the laptop to a virtual MikroTik router (CHR), which has its own test network behind it. Zabbix checks every device on these networks and raises an alert when one stops answering.
+The lab uses three small networks. The hAP Lite connects to the home router by cable and builds its own wired network for the laptop and the Zabbix server. The Zabbix server also has a second, private link inside the laptop to a virtual MikroTik router (CHR), which has its own test network behind it. Zabbix checks every device on these networks and raises an alert when one stops answering.
 
 ## 🤔 Why this design
 
 | Choice | Reason | Trade-off |
 |:---|:---|:---|
-| hAP Lite `wlan1` as WAN (station mode) | No cable is needed between the home router and the hAP Lite, and the laptop Ethernet port is free for the lab LAN | A Wi-Fi WAN is slower and less stable than a cable; the hAP Lite radio is 2.4 GHz only |
+| hAP Lite `ether1` as WAN (cable to the home router) | The first design used Wi-Fi (`wlan1`), which kept dropping; the cable lost no packets in a [15-minute test](STAGE-2-ZABBIX.md#wan-moved-from-wi-fi-to-cable) | The hAP Lite must stay within cable reach of the home router |
 | Separate LAN `10.77.10.0/24` behind the hAP Lite | Lab changes and simulated outages stay off the home network | Home devices cannot reach lab hosts; the lab does not need that |
 | Ubuntu **Bridged** adapter on the laptop Ethernet | The VM appears as its own device on the lab LAN and reaches the hAP Lite directly | Works only while the laptop Ethernet link is up |
 | Ubuntu **Host-only** adapter for CHR management | A private laptop-only network that exists even without a cable; the other home labs manage CHR the same way | No Internet on this segment; it carries management traffic only |
@@ -22,16 +22,16 @@ The lab uses three small networks. The hAP Lite joins the home Wi-Fi as a client
 
 | 🏠 Physical / host | 🖥️ Virtual / monitoring |
 |:---|:---|
-| Windows 11 laptop, 12 GB RAM | Ubuntu Server 24.04 LTS, Zabbix 7.0 LTS preferred pending installation check |
-| hAP Lite with wireless `wlan1` WAN | VirtualBox Bridged NIC on Ethernet for Zabbix LAN |
-| Wi-Fi home upstream: 2.4 GHz WPA2/CCMP | VirtualBox Host-only NIC for CHR management |
+| Windows 11 laptop, 12 GB RAM | Ubuntu Server 26.04 LTS, Zabbix 7.0 LTS planned |
+| hAP Lite with `ether1` WAN, `wlan1` disabled | VirtualBox Bridged NIC on Ethernet for Zabbix LAN |
+| Home router as upstream, by cable | VirtualBox Host-only NIC for CHR management |
 | LAN via MikroTik Ethernet bridge | MikroTik CHR via VirtualBox integration with GNS3 |
 
 ## 🗺️ Logical connections
 
 ```mermaid
 flowchart LR
-    A["🏠 Upstream Wi-Fi"] -. "wlan1 station / WAN DHCP" .-> B["📡 hAP Lite"]
+    A["🏠 Home router"] -- "ether1 / WAN DHCP" --> B["📡 hAP Lite"]
     B --> C["🔗 LAN 10.77.10.0/24"]
     C --> W["💻 Windows Ethernet"]
     C --> Z["🖥️ Ubuntu Zabbix<br/>10.77.10.20"]
@@ -56,7 +56,7 @@ flowchart LR
 
 | Risk / dependency | Planned validation |
 |:---|:---|
-| Wi-Fi WAN station association | Validated in stage 1 |
+| WAN stability | Wi-Fi failed; the cable on `ether1` passed in stage 2 |
 | Custom LAN vs existing router config | Backup, reset and tests done in stage 1 |
 | Bridged VirtualBox to physical Ethernet | Confirm VM reaches hAP Lite and Internet in stage 2 |
 | RAM/storage pressure | Deploy gradually and measure actual usage |
